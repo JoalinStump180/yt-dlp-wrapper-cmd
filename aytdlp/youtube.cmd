@@ -152,7 +152,7 @@ if exist %yt_download_sdir%\yt_force set forcedownload=1
    rem set default=  -N 1   --sleep-subtitles 3  
   
   if defined skip set skip=--skip-download
-   set default=  %skip%  -N 1   --sleep-subtitles 13  
+   set default=  %skip%  -N 1   --sleep-subtitles 1
    
  2>nul  set yturladd|findstr /l /c:"%default%"  >nul ||set yturladd=%default% %yturladd%
     for %%a in (%yturladd%) do set "last=%%~a"
@@ -164,7 +164,7 @@ if exist %yt_download_sdir%\yt_force set forcedownload=1
    if "%last%"=="17" set yturladd=%default%
  
  rem as long as you customized yturladd does not end with token "3"  , this is ok: 
-  if  not "%last%"=="3" if  not "%last%"=="6" if  not "%last%"=="7" if  not "%last%"=="13"  if  not "%last%"=="17" (
+  if  not "%last%"=="1"    if  not "%last%"=="2"   if  not "%last%"=="3"  if  not "%last%"=="6" if  not "%last%"=="7" if  not "%last%"=="13"  if  not "%last%"=="17" (
   
   
   for %%a in ("%default%") do    call set yturladd=%%yturladd:*%%~a=%%~a%%
@@ -689,7 +689,7 @@ echo:  %date%  %time%  %*>>%~sdp0\youtube_justinput.txt
 if not defined lang ( 
 set lang=en,en-zh-cn,en-zh-Hans,en-zh-Hant,zh-cn,zh-hans,zh-hant,zh-hans-en,zh-hant-en,zh,zh-hk,zh-tw,zh,cn,zn,chs,cht,eng,zh-Hans-en-US,zh-Hant-en-US,en-US
 set lang=en,ru-orig,zh,zh-cn,zh-hans,zh-hant,
-set lang=en 
+rem set lang=en 
 rem zh-hans
 rem set lang=en,zh-cn,zh 
 rem set lang=en,
@@ -1366,8 +1366,8 @@ rem echo ;      'yt/ytt/yttt/youtube   force    YTURL ' to force download from t
  
  
 rem >nul 2>nul set /a 3/yt_finish||set yt_finish 2>&1%colorcmd% yellow
->nul 2>nul set /a 3/yt_finish||echo yt_finish=%yt_finish%, fail=%fail%, yt_cfail=%yt_cfail%|colorit yellow
->nul 2>nul set /a 3/yt_finish||echo %yturl%|colorit green
+>nul 2>nul set /a 3/yt_finish||echo "yt_finish=%yt_finish%, fail=%fail%, yt_cfail=%yt_cfail%"|colorit yellow
+>nul 2>nul set /a 3/yt_finish||echo "%yturl%"|colorit green
  
 
 
@@ -2312,7 +2312,7 @@ if "%yturl%" neq "testout"   set m1_url|findstr /l /i /c:write-description   || 
  dir /b "%targettempdir%\*.description"|head -n 10 1>&2
  
  
-  if "%yturl%" equ  "testout"  echo testout >"%targettempdir%\testout.description"
+  if "%yturl%" equ  "testout"  echo testout >"%targettempdir%\test&out.description"
 
 rem dir "%targettempdir%\testout.description"|colorit blue
  call :domove1 testdesc
@@ -2322,7 +2322,7 @@ rem dir "%targettempdir%\testout.description"|colorit blue
      if   "%yturl%"=="testout"   (
     call :m_common testdesc
    
-    echo testout >"%targettempdir%\testout.mp4"&set myresult_mp4=testout.mp4
+    echo testout >"%targettempdir%\testout.mp4"&set "myresult_mp4=test&out.mp4"
     )
     if   not "%yturl%"=="testout"  for /L %%x in (1 1 %1  ) do  for %%y in (%~2   ) do (
   if   defined yt_playlist echo PLAYLISTy:%%y,  x:%%x|colorit green
@@ -2355,7 +2355,7 @@ call :m_common m0
  )
     if   "%yturl%"=="testout"   (
     call :m_common testsrt
-    echo testout >"%targettempdir%\testout.vtt"&set myresult_srt=testout.mp4.vtt
+    echo testout >"%targettempdir%\testout.vtt"&set "myresult_srt=test&out.mp4.vtt"
     )
     rem dir  "%targettempdir%\testout.vtt"|colorit yellow
     
